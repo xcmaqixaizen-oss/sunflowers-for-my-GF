@@ -1,0 +1,133 @@
+:root {
+  /* Palet: kuning matahari, hijau daun tua, krem. Tiga warna, tanpa gradasi. */
+  --kuning: #ffc61a;
+  --kuning-muda: #ffd75e;
+  --kuning-tua: #e0a800;
+  --krem: #fff7e2;
+  --krem-tua: #f7ecd0;
+  --hijau: #14251a;
+
+  --redup-kuning: #554b1c;
+  --redup-krem: #5e5540;
+  --redup-hijau: #b8c2a8;
+
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --sans: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --lebar: 1240px;
+  --bingkai: 2px solid var(--hijau);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--kuning);
+  color: var(--hijau);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--hijau);
+  color: var(--kuning);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--lebar);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Label kecil: kotak penanda lalu huruf mono, bukan garis */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--redup-kuning);
+}
+
+.label::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  background: currentColor;
+  flex: none;
+}
+
+.surat .label,
+.penutup .label {
+  color: var(--kuning);
+}
+
+/* Judul bagian: huruf tebal tinggi, huruf besar semua */
+.judul-bagian {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .wrap {
+    padding: 0 1.25rem;
+  }
+  body {
+    font-size: 16px;
+  }
+}

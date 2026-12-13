@@ -1,0 +1,1050 @@
+/* =========================================================
+   Poster bunga matahari: kuning penuh, garis hijau 2px,
+   tanpa gradasi, tanpa sudut bulat, tanpa bayangan lembut.
+   ========================================================= */
+
+/* ---------- Navigasi ---------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--hijau);
+  color: var(--kuning);
+}
+
+.nav-dalam {
+  max-width: var(--lebar);
+  margin: 0 auto;
+  padding: 0.65rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.merek {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--kuning);
+  white-space: nowrap;
+}
+
+.merek-ikon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.nav-tautan {
+  display: flex;
+  gap: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.nav-tautan a {
+  color: var(--redup-hijau);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-tautan a:hover,
+.nav-tautan a:focus-visible {
+  color: var(--kuning);
+  border-bottom-color: var(--kuning);
+}
+
+.nav-progres {
+  height: 3px;
+  background: rgba(255, 247, 226, 0.16);
+}
+
+.nav-progres span {
+  display: block;
+  height: 100%;
+  background: var(--kuning);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  background: var(--kuning);
+  color: var(--hijau);
+  padding: 3rem 0 0;
+  overflow: hidden;
+}
+
+.hero-dalam {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  column-gap: 2rem;
+}
+
+.hero-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-stiker {
+  transform: rotate(-2.5deg);
+  display: inline-block;
+  background: var(--hijau);
+  color: var(--kuning);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+  box-shadow: 3px 3px 0 rgba(20, 37, 26, 0.24);
+}
+
+.hero-meta-kanan {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--redup-kuning);
+  text-align: right;
+}
+
+.hero-judul {
+  grid-column: 1 / -1;
+  margin: 2.1rem 0 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(4.4rem, 14.2vw, 12.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  padding-bottom: 0.06em;
+}
+
+.hero-judul span {
+  display: block;
+}
+
+.hero-judul .berongga {
+  color: transparent;
+  -webkit-text-stroke: 2.5px var(--hijau);
+  paint-order: stroke fill;
+}
+
+.hero-bawah {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8rem;
+  padding: 1.6rem 0 2.4rem;
+  min-width: 0;
+}
+
+.hero-sub {
+  max-width: 34ch;
+  font-size: 1.06rem;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.hero-gulir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--redup-kuning);
+}
+
+.hero-panah {
+  width: 17px;
+  height: 17px;
+  animation: turun 2.4s ease-in-out infinite;
+}
+
+.hero-bunga {
+  grid-column: 2;
+  align-self: end;
+  justify-self: end;
+  width: 100%;
+  max-width: 22rem;
+  margin-top: -1.5rem;
+}
+
+.cakram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--hijau);
+  border-radius: 50%;
+  padding: 8%;
+  display: grid;
+  place-items: center;
+  box-shadow: 11px 11px 0 rgba(20, 37, 26, 0.18);
+}
+
+.bunga-besar {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-bunga-ket {
+  margin-top: 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--redup-kuning);
+  text-align: center;
+}
+
+/* ---------- Pita berjalan ---------- */
+
+.pita {
+  position: relative;
+  background: var(--hijau);
+  color: var(--kuning);
+  overflow: hidden;
+  padding: 0.72rem 0;
+}
+
+.pita-jalur {
+  display: flex;
+  width: max-content;
+  animation: geser 38s linear infinite;
+}
+
+.pita-isi {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.pita-butir {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.pita-ikon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.pita-tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Penghitung hari ---------- */
+
+.hari {
+  background: var(--krem);
+  color: var(--hijau);
+  padding: 5rem 0 5.5rem;
+  border-bottom: var(--bingkai);
+}
+
+.hari-kepala {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-bottom: 2.6rem;
+}
+
+.hari-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.hari-besar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 19rem;
+  padding: 1.7rem 2rem 1.9rem;
+  background: var(--hijau);
+  color: var(--kuning);
+  box-shadow: 9px 9px 0 var(--kuning);
+  margin: 0 9px 9px 0;
+}
+
+.hari-angka {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(5rem, 13.5vw, 10.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hari-kaki {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid rgba(255, 199, 26, 0.28);
+}
+
+.hari-satuan {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.hari-bintang {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.hari-samping {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 1rem;
+  min-width: 0;
+  margin-bottom: 9px;
+}
+
+.kisi {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--kuning);
+  border: var(--bingkai);
+}
+
+.kisi-nilai {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.kisi-satuan {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hari-extra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+  gap: 2rem;
+  align-items: end;
+  margin-top: 2.4rem;
+  padding-top: 1.3rem;
+  border-top: var(--bingkai);
+}
+
+.extra-nilai {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.9rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.extra-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--redup-krem);
+}
+
+.hari-catatan {
+  justify-self: end;
+  max-width: 34ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--redup-krem);
+}
+
+/* ---------- Surat ---------- */
+
+.surat {
+  background: var(--hijau);
+  color: var(--krem);
+  padding: 5.5rem 0 6rem;
+}
+
+.surat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.surat-kiri {
+  position: sticky;
+  top: 6rem;
+}
+
+.judul-surat {
+  margin-top: 1.1rem;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  line-height: 0.88;
+  color: var(--kuning);
+}
+
+.surat-bunga {
+  width: 104px;
+  height: 104px;
+  margin-top: 2rem;
+}
+
+.surat-isi {
+  max-width: 56ch;
+  min-width: 0;
+}
+
+.surat-pembuka {
+  margin-bottom: 1.1rem;
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--kuning);
+}
+
+.surat-paragraf {
+  margin-bottom: 1.05rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+
+.surat-paragraf:last-of-type {
+  margin-bottom: 0;
+}
+
+.surat-ttd {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid rgba(255, 247, 226, 0.22);
+}
+
+.surat-ttd-teks {
+  font-size: 0.92rem;
+  color: var(--redup-hijau);
+}
+
+.surat-ttd-nama {
+  margin-top: 0.4rem;
+  font-family: var(--display);
+  font-size: 2.1rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--kuning);
+}
+
+.surat-ttd-kecil {
+  margin-top: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--redup-hijau);
+}
+
+/* ---------- Alasan ---------- */
+
+.alasan {
+  background: var(--kuning);
+  color: var(--hijau);
+  padding: 5rem 0 5.5rem;
+}
+
+.alasan-kepala {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2.4rem;
+}
+
+.alasan-catatan {
+  padding-left: 1rem;
+  border-left: var(--bingkai);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--redup-kuning);
+}
+
+.alasan-daftar {
+  border-top: var(--bingkai);
+}
+
+.alasan-baris {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  align-items: start;
+  min-height: 6.2rem;
+  padding: 1.7rem 1rem 1.7rem 0;
+  border-bottom: var(--bingkai);
+  transition: background-color 0.22s ease, color 0.22s ease,
+    padding 0.22s ease;
+}
+
+.alasan-baris:hover {
+  background: var(--hijau);
+  color: var(--kuning);
+  padding-left: 1.2rem;
+  padding-right: 1.2rem;
+}
+
+.alasan-nomor {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1;
+}
+
+.alasan-judul {
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.alasan-isi {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--redup-kuning);
+  overflow-wrap: break-word;
+}
+
+.alasan-baris:hover .alasan-isi {
+  color: var(--kuning-muda);
+}
+
+/* ---------- Galeri ---------- */
+
+.galeri {
+  background: var(--krem);
+  color: var(--hijau);
+  padding: 5rem 0 5.5rem;
+  border-top: var(--bingkai);
+}
+
+.galeri-kepala {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2.8rem;
+}
+
+.galeri-catatan {
+  padding-left: 1rem;
+  border-left: var(--bingkai);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--redup-krem);
+}
+
+.galeri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 1.7rem;
+}
+
+.foto {
+  min-width: 0;
+}
+
+.foto-bingkai {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--kuning);
+  border: var(--bingkai);
+  box-shadow: 8px 8px 0 var(--kuning-tua);
+}
+
+.foto:nth-child(odd) .foto-bingkai {
+  transform: rotate(-0.5deg);
+}
+
+.foto:nth-child(even) .foto-bingkai {
+  transform: rotate(0.55deg);
+}
+
+.foto-bingkai img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.foto:hover .foto-bingkai img {
+  transform: scale(1.04);
+}
+
+.foto-kosong {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.foto-bunga {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.4rem;
+}
+
+.foto-angka {
+  font-family: var(--display);
+  font-size: 2.4rem;
+  line-height: 0.9;
+}
+
+.foto-berkas {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--redup-kuning);
+}
+
+.foto-ket {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.foto-judul {
+  color: var(--hijau);
+  overflow-wrap: break-word;
+}
+
+.foto-tanggal {
+  flex: none;
+  color: var(--redup-krem);
+}
+
+/* ---------- Penutup ---------- */
+
+.penutup {
+  background: var(--hijau);
+  color: var(--krem);
+  padding: 5.5rem 0 2rem;
+  border-top: 3px solid var(--kuning);
+}
+
+.penutup-judul {
+  margin-top: 1.2rem;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 5.4rem);
+  line-height: 0.87;
+  color: var(--kuning);
+}
+
+.penutup-teks {
+  margin-top: 1.6rem;
+  max-width: 44ch;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--redup-hijau);
+}
+
+.penutup-bawah {
+  margin-top: 4rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid rgba(255, 247, 226, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.penutup-bunga {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.penutup-akhir {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--krem);
+}
+
+.penutup-tahun {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kuning);
+}
+
+/* ---------- Bunga matahari (SVG) ---------- */
+
+.bm-putar {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: putar 160s linear infinite;
+}
+
+.bm-kelopak {
+  fill: var(--petal, var(--kuning));
+  stroke: var(--petal-garis, transparent);
+  stroke-width: 2;
+}
+
+.bm-kelopak-dalam {
+  fill: var(--petal-2, var(--kuning-muda));
+  stroke: var(--petal-garis, transparent);
+  stroke-width: 2;
+}
+
+.bm-tengah {
+  fill: var(--biji-warna, #2b1a06);
+}
+
+.bm-cincin {
+  fill: none;
+  stroke: var(--cincin, var(--krem));
+  stroke-width: 2;
+  opacity: 0.55;
+}
+
+.bm-biji circle {
+  fill: var(--biji-titik, #ffe9a8);
+  opacity: 0.45;
+}
+
+/* Varian untuk latar kuning: kelopak krem bergaris hijau */
+.bunga-kuning {
+  --petal: var(--krem);
+  --petal-2: var(--kuning-muda);
+  --petal-garis: var(--hijau);
+  --biji-warna: var(--hijau);
+  --cincin: var(--kuning);
+  --biji-titik: var(--kuning);
+}
+
+/* ---------- Animasi ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0ms);
+}
+
+.reveal.tampil {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes putar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes turun {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes geser {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Layar sedang ---------- */
+
+@media (max-width: 1020px) {
+  .hero-dalam {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-bunga {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: end;
+    width: min(46vw, 15rem);
+    max-width: none;
+    margin-top: -2.2rem;
+  }
+
+  .hero-bawah {
+    grid-row: 4;
+    padding-top: 1.4rem;
+    gap: 1.3rem;
+  }
+
+  .hari-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hari-besar {
+    min-height: 15rem;
+  }
+
+  .hari-samping {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+
+  .kisi {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .hari-extra {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .hari-catatan {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 46ch;
+    margin-top: 0.6rem;
+  }
+
+  .surat-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .surat-kiri {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 2rem;
+  }
+
+  .surat-kiri .label {
+    flex-basis: 100%;
+  }
+
+  .judul-surat {
+    margin-top: 0;
+  }
+
+  .surat-bunga {
+    width: 64px;
+    height: 64px;
+    margin: 0 0 0.4rem auto;
+  }
+
+  .alasan-kepala,
+  .galeri-kepala {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+
+  .alasan-baris {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0.6rem 1.2rem;
+  }
+
+  .alasan-isi {
+    grid-column: 2;
+    margin-top: 0.5rem;
+  }
+
+  .galeri-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 760px) {
+  .nav-tautan {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 1.3rem;
+  }
+
+  .hero-judul {
+    font-size: clamp(3.4rem, 17vw, 6rem);
+    margin-top: 1.1rem;
+  }
+
+  .hero-judul .berongga {
+    -webkit-text-stroke-width: 1.8px;
+  }
+
+  .hero-meta-kanan {
+    display: none;
+  }
+
+  .hero-bunga {
+    width: min(42vw, 11rem);
+    margin-top: 0.5rem;
+  }
+
+  .hero-bunga-ket {
+    display: none;
+  }
+
+  .hari,
+  .surat,
+  .alasan,
+  .galeri {
+    padding: 4rem 0 4.4rem;
+  }
+
+  .hari-besar {
+    padding: 1.3rem 1.3rem 1.5rem;
+    box-shadow: 7px 7px 0 var(--kuning);
+    margin: 0 7px 7px 0;
+  }
+
+  .hari-angka {
+    font-size: clamp(4.4rem, 22vw, 8rem);
+  }
+
+  .hari-samping {
+    gap: 0.7rem;
+    margin-bottom: 7px;
+  }
+
+  .kisi {
+    padding: 0.7rem 0.8rem;
+  }
+
+  .extra-nilai {
+    font-size: 1.4rem;
+  }
+
+  .surat-isi {
+    max-width: none;
+  }
+
+  .penutup {
+    padding-top: 4rem;
+  }
+
+  .penutup-bawah {
+    margin-top: 2.8rem;
+  }
+
+  .penutup-tahun {
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .galeri-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .foto-bingkai {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hari-extra {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hari-catatan {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Hormati preferensi gerak ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .bm-putar,
+  .hero-panah,
+  .pita-jalur {
+    animation: none;
+  }
+
+  .pita-jalur {
+    transform: none;
+  }
+}

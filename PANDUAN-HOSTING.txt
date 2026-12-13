@@ -1,0 +1,114 @@
+PANDUAN MEMASANG WEB "UNTUK AKSARA"
+===================================
+
+Ada dua cara. Pilih salah satu, tidak perlu dua-duanya.
+
+
+CARA 1: NETLIFY, PALING CEPAT (2 MENIT, GRATIS)
+-----------------------------------------------
+
+1. Jalankan di komputer:
+
+     npm install
+     npm run build
+
+2. Buka https://app.netlify.com/drop
+3. Seret folder "dist" (bukan folder proyeknya) ke halaman itu
+4. Tunggu sebentar, Netlify memberi alamat seperti
+   https://aksara-xyz.netlify.app
+5. Bagikan alamat itu
+
+Mau alamat sendiri? Di Netlify: Site settings > Domain management > Add domain.
+Kalau nanti isinya diubah, ulangi langkah 1 lalu seret ulang folder dist.
+
+
+CARA 2: GITHUB PAGES
+--------------------
+
+1. Buat akun GitHub (kalau belum punya), lalu buat repository baru.
+   Nama bebas, contoh: untuk-aksara. Set jadi Public.
+2. Unggah isi folder proyek ini ke repository tersebut. Jangan unggah
+   node_modules.
+3. Di repository: Settings > Pages > Build and deployment
+   - Source: pilih "GitHub Actions"
+   - File .github/workflows/deploy.yml sudah disiapkan, jadi setiap kali
+     kamu push ke branch main, situs dibangun ulang otomatis.
+4. Tunggu 1 sampai 2 menit. Alamatnya:
+   https://USERNAME.github.io/untuk-aksara/
+5. Buka tab Actions kalau ingin melihat proses build-nya.
+
+Catatan: kalau mengunggah lewat menu "Add file > Upload files" di browser,
+folder .github kadang tidak ikut terunggah karena namanya berawalan titik.
+Kalau begitu, buat file .github/workflows/deploy.yml secara manual lewat
+tombol "Create new file" dan tempel isinya dari file yang sama di proyek ini.
+Cara paling aman: pakai Git dari komputer.
+
+     git init
+     git add .
+     git commit -m "web untuk Aksara"
+     git branch -M main
+     git remote add origin https://github.com/USERNAME/untuk-aksara.git
+     git push -u origin main
+
+
+CARA 3: HOSTING BIASA (cPanel, DirectAdmin, Niagahoster, Rumahweb, dll)
+-----------------------------------------------------------------------
+
+Hosting seperti ini tidak menjalankan Node.js, jadi yang diunggah adalah
+hasil build, bukan kode sumbernya.
+
+1. Jalankan: npm run build
+2. Buka File Manager hosting, masuk ke folder public_html
+3. Unggah SEMUA ISI folder dist (file index.html dan folder assets),
+   langsung ke dalam public_html. Bukan folder dist-nya, tapi isinya.
+4. Hasil yang benar:
+
+     public_html/index.html
+     public_html/assets/index-xxxx.js
+     public_html/assets/index-xxxx.css
+     public_html/foto/foto-1.jpg
+
+   Hasil yang salah (halaman akan putih kosong):
+
+     public_html/dist/index.html
+     public_html/untuk-aksara/index.html
+
+5. Buka domainnya. Kalau masih putih, tekan Ctrl+Shift+R untuk menghapus cache.
+
+
+MENGGANTI ISI SETELAH DIPASANG
+------------------------------
+
+Semua tulisan ada di src/data/content.js, foto di public/foto.
+Setelah diubah, jalankan npm run build lagi, lalu unggah ulang.
+
+Untuk Netlify drag and drop: seret ulang folder dist.
+Untuk GitHub Pages: commit dan push, build berjalan sendiri.
+Untuk hosting biasa: unggah ulang isi folder dist.
+
+
+MENARUH FOTO
+------------
+
+1. Simpan foto ke public/foto/
+2. Nama file: foto-1.jpg sampai foto-6.jpg (huruf kecil)
+3. Ukuran ideal sisi terpanjang 1200 px
+4. Kalau mau nama lain, ubah di src/data/content.js bagian galeri
+
+Kalau foto belum ada, kotaknya tetap tampil rapi dengan ikon bunga matahari.
+
+
+MASALAH UMUM
+------------
+
+Halaman putih kosong
+  Berarti yang terpasang adalah index.html dari kode sumber, bukan hasil
+  build. Ulangi npm run build, lalu unggah isi folder dist.
+
+Gambar tidak muncul setelah dipasang di subfolder
+  vite.config.js sudah memakai base "./", jadi seharusnya aman di subfolder
+  mana pun. Kalau tetap gagal, pastikan folder assets ikut terunggah.
+
+Font terlihat berbeda
+  Font diambil dari Google Fonts, butuh internet. Tanpa internet, halaman
+  memakai font cadangan dan tetap terbaca.
